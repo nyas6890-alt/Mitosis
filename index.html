@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمایشگاه مجازی زیست‌شناسی | بررسی میتوز در نوک ریشه پیاز</title>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-2: #edf4f6;
+      --primary: #0e6ba8;
+      --primary-dark: #094c79;
+      --secondary: #2e8b67;
+      --secondary-soft: #e6f5ee;
+      --accent: #8f3d75;
+      --accent-soft: #f7ecf3;
+      --text: #1c2a33;
+      --muted: #5a6c77;
+      --border: #d5e1e6;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --shadow: 0 10px 30px rgba(14, 52, 78, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, "Vazirmatn", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ورود */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(46, 139, 103, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(14, 107, 168, 0.14), transparent 40%),
+        linear-gradient(135deg, #f6fafb 0%, #e9f2f6 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 1050px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .login-visual {
+      background: linear-gradient(160deg, #dff0f5 0%, #eef7f4 100%);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid var(--border);
+    }
+
+    .login-visual svg {
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      filter: drop-shadow(0 12px 24px rgba(10, 45, 70, 0.12));
+    }
+
+    .login-form {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      width: fit-content;
+    }
+
+    .login-form h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+    }
+
+    .login-form .subtitle {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+
+    .login-form .topic {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .field-group label {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 107, 168, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s, opacity 0.2s;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14, 107, 168, 0.2);
+    }
+
+    .btn:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .btn-secondary { background: var(--secondary); box-shadow: 0 4px 12px rgba(46, 139, 103, 0.2); }
+    .btn-secondary:hover:not(:disabled) { background: #236e51; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border-color: var(--border); box-shadow: none; }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-accent { background: var(--accent); box-shadow: 0 4px 12px rgba(143, 61, 117, 0.2); }
+    .btn-accent:hover:not(:disabled) { background: #6f2d5a; }
+    .btn-sm { padding: 7px 12px; font-size: 0.85rem; border-radius: 10px; }
+
+    /* هدر اصلی آزمایشگاه */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .brand-title { font-weight: bold; color: var(--primary-dark); font-size: 1rem; }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .user-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .stat-pill.score {
+      background: var(--secondary-soft);
+      border-color: #b7e2ce;
+      color: var(--secondary);
+    }
+
+    /* ناوبری ایستگاه‌ها */
+    .nav-tabs {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(14, 107, 168, 0.2);
+    }
+
+    .tab-btn.locked {
+      opacity: 0.6;
+      background: #edf2f4;
+      cursor: not-allowed;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .info-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin: 10px 0;
+      border: 1px solid transparent;
+    }
+
+    .info-box.blue { background: #eaf4fb; border-color: #c2dff2; color: #0c4f7a; }
+    .info-box.green { background: var(--ok-bg); border-color: #bbf7d0; color: var(--ok); }
+    .info-box.warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn); }
+    .info-box.danger { background: var(--danger-bg); border-color: #fecaca; color: var(--danger); }
+    .info-box.accent { background: var(--accent-soft); border-color: #e4c1d9; color: #6f2d5a; }
+
+    /* صحنه‌های SVG */
+    .stage-box {
+      background: linear-gradient(180deg, #eef6fa 0%, #f8fbfc 72%, #d8e1e6 72%, #cbd6dc 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* انیمیشن قطره‌چکان و ابزار */
+    .onion-clickable { cursor: pointer; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tool-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.86rem;
+      color: var(--text);
+      transition: all 0.2s;
+      text-align: right;
+    }
+    .tool-btn:hover:not(:disabled) { border-color: var(--primary); background: #f2f8fc; }
+    .tool-btn.done { background: var(--ok-bg); border-color: #86efac; color: var(--ok); }
+    .tool-btn.active { border-color: var(--primary); background: #e6f2fa; color: var(--primary-dark); }
+    .tool-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* میکروسکوپ و Canvas */
+    .microscope-view-wrap {
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border: 10px solid #2b3942;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45), 0 12px 26px rgba(0, 0, 0, 0.16);
+      background: #11181c;
+    }
+
+    #scope-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      transition: filter 0.15s;
+    }
+
+    .scope-overlay-msg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(20, 30, 36, 0.86);
+      color: #e6f1f6;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    /* کارت‌های شبیه‌سازی و کشف */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cell-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cell-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .cell-card.selected { border-color: var(--primary); background: #eff7fc; }
+
+    .sort-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .sort-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: #fff;
+      text-align: center;
+      cursor: grab;
+    }
+    .sort-card canvas {
+      width: 100%;
+      max-width: 140px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #e4c1d9;
+      background: #fdf6fa;
+    }
+
+    /* جدول دفترچه */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); color: var(--primary-dark); }
+
+    /* گواهی */
+    .certificate {
+      border: 6px double var(--primary);
+      border-radius: 20px;
+      padding: 28px;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f8fb 100%);
+      text-align: center;
+      position: relative;
+      margin-top: 16px;
+    }
+    .certificate h3 { font-size: 1.7rem; color: var(--primary-dark); margin: 6px 0; }
+    .certificate .cert-name { font-size: 1.5rem; font-weight: bold; color: var(--secondary); margin: 12px 0; border-bottom: 2px dashed var(--border); display: inline-block; padding: 0 24px 6px; }
+
+    /* پیام‌رسان داخلی به جای alert */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 99;
+      max-width: 340px;
+      background: #1c2a33;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all 0.25s;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* واکنش‌گرا */
+    @media (max-width: 920px) {
+      .login-card, .grid-2, .grid-equal { grid-template-columns: 1fr; }
+      .login-visual { border-left: none; border-bottom: 1px solid var(--border); }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .login-form { padding: 24px 20px; }
+    }
+
+    @media print {
+      .topbar, .nav-tabs, .no-print, #toast { display: none !important; }
+      body { background: #fff; }
+      .panel { box-shadow: none; border: none; }
+      .certificate { border: 6px double #0e6ba8; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== صفحه ورود ==================== -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="login-visual">
+        <!-- SVG واقع‌گرایانه میز آزمایشگاه، میکروسکوپ، پیاز و ظروف شیشه‌ای -->
+        <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" aria-label="فضای آزمایشگاه زیست‌شناسی">
+          <defs>
+            <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9d7de"/>
+              <stop offset="100%" stop-color="#aebfc9"/>
+            </linearGradient>
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.65)"/>
+              <stop offset="50%" stop-color="rgba(195,232,245,0.35)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0.75)"/>
+            </linearGradient>
+            <radialGradient id="onionGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#e3a869"/>
+              <stop offset="65%" stop-color="#b86d2e"/>
+              <stop offset="100%" stop-color="#874818"/>
+            </radialGradient>
+            <linearGradient id="scopeMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#485964"/>
+              <stop offset="100%" stop-color="#222e36"/>
+            </linearGradient>
+          </defs>
+          <!-- پس‌زمینه -->
+          <rect x="0" y="0" width="520" height="295" rx="18" fill="#e8f3f7"/>
+          <rect x="30" y="36" width="170" height="120" rx="8" fill="#f7fcfe" stroke="#bdd3dd" stroke-width="3"/>
+          <line x1="115" y1="36" x2="115" y2="156" stroke="#bdd3dd" stroke-width="2"/>
+          <line x1="30" y1="96" x2="200" y2="96" stroke="#bdd3dd" stroke-width="2"/>
+          <!-- میز آزمایش -->
+          <polygon points="0,295 520,295 520,400 0,400" fill="url(#deskGrad)"/>
+          <line x1="0" y1="295" x2="520" y2="295" stroke="#90a5b2" stroke-width="3"/>
+          <!-- میکروسکوپ نوری -->
+          <g transform="translate(275,78)">
+            <ellipse cx="95" cy="240" rx="76" ry="12" fill="rgba(0,0,0,0.16)"/>
+            <rect x="35" y="218" width="120" height="22" rx="8" fill="url(#scopeMetal)"/>
+            <path d="M125 220 C162 190 165 112 118 76 L98 92 C132 122 132 178 100 218 Z" fill="url(#scopeMetal)"/>
+            <rect x="44" y="158" width="90" height="9" rx="3" fill="#1b252b"/>
+            <rect x="64" y="153" width="44" height="5" rx="2" fill="#e7c6d8"/>
+            <circle cx="88" cy="198" r="14" fill="#d9f2fa" stroke="#5b707d" stroke-width="3"/>
+            <circle cx="136" cy="162" r="11" fill="#6b7f8c" stroke="#222e36" stroke-width="3"/>
+            <circle cx="136" cy="162" r="5" fill="#90a4b0"/>
+            <!-- عدسی‌ها -->
+            <rect x="75" y="102" width="12" height="28" rx="3" fill="#708491" transform="rotate(-10 81 102)"/>
+            <rect x="88" y="100" width="12" height="34" rx="3" fill="#0e6ba8" transform="rotate(8 94 100)"/>
+            <!-- لوله و چشمی -->
+            <rect x="68" y="24" width="24" height="72" rx="6" fill="url(#scopeMetal)" transform="rotate(-22 80 60)"/>
+            <rect x="52" y="12" width="28" height="16" rx="4" fill="#1b252b" transform="rotate(-22 66 20)"/>
+          </g>
+          <!-- لیوان و پیاز -->
+          <g transform="translate(88,165)">
+            <ellipse cx="52" cy="162" rx="48" ry="10" fill="rgba(0,0,0,0.14)"/>
+            <path d="M16 58 L24 156 Q52 166 80 156 L88 58 Z" fill="url(#glassGrad)" stroke="#7fa6b8" stroke-width="2.5"/>
+            <path d="M21 96 Q52 104 83 96 L80 154 Q52 162 24 154 Z" fill="rgba(56, 166, 214, 0.38)"/>
+            <ellipse cx="52" cy="58" rx="36" ry="8" fill="rgba(255,255,255,0.5)" stroke="#7fa6b8" stroke-width="2"/>
+            <!-- ریشه‌های ظریف -->
+            <g stroke="#f6f2e6" stroke-width="2" fill="none" opacity="0.9">
+              <path d="M40 72 Q36 96 42 122"/>
+              <path d="M48 74 Q46 104 51 132"/>
+              <path d="M56 74 Q60 102 54 128"/>
+              <path d="M64 72 Q68 95 62 118"/>
+            </g>
+            <!-- پیاز -->
+            <path d="M52 2 C46 20 20 34 22 58 C24 72 38 78 52 78 C66 78 80 72 82 58 C84 34 58 20 52 2 Z" fill="url(#onionGrad)" stroke="#703912" stroke-width="1.5"/>
+            <path d="M52 10 C42 28 36 52 44 76" fill="none" stroke="rgba(255,235,210,0.35)" stroke-width="2"/>
+            <path d="M52 10 C62 28 68 52 60 76" fill="none" stroke="rgba(90,40,10,0.28)" stroke-width="2"/>
+          </g>
+          <!-- شیشه محلول استواورسئین و قطره‌چکان -->
+          <g transform="translate(205,235)">
+            <ellipse cx="26" cy="92" rx="28" ry="6" fill="rgba(0,0,0,0.12)"/>
+            <rect x="6" y="34" width="40" height="56" rx="8" fill="url(#glassGrad)" stroke="#7fa6b8" stroke-width="2"/>
+            <rect x="9" y="54" width="34" height="33" rx="6" fill="rgba(143,61,117,0.75)"/>
+            <rect x="16" y="18" width="20" height="16" rx="3" fill="#4b5e69"/>
+            <rect x="11" y="60" width="30" height="14" rx="2" fill="#fff" opacity="0.9"/>
+          </g>
+          <!-- لام شیشه‌ای -->
+          <g transform="translate(155,332)">
+            <rect x="0" y="6" width="90" height="14" rx="3" fill="rgba(220,242,250,0.85)" stroke="#7fa6b8" stroke-width="1.5"/>
+            <rect x="33" y="8" width="24" height="10" rx="2" fill="rgba(143,61,117,0.45)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="login-form">
+        <span class="badge">زیست‌شناسی پایه دهم | پژوهش‌محور</span>
+        <h1>آزمایشگاه مجازی زیست‌شناسی</h1>
+        <p class="subtitle">سفر به دنیای شگفت‌انگیز تقسیم سلولی</p>
+        <p class="topic">موضوع: بررسی میتوز در نوک ریشه پیاز</p>
+        <div class="info-box blue" style="margin:4px 0;">
+          در این آزمایشگاه شما مرحله‌به‌مرحله مانند یک پژوهشگر واقعی عمل می‌کنید: رشد ریشه را شبیه‌سازی می‌کنید، نمونه‌برداری انجام می‌دهید، لام را می‌سازید، میکروسکوپ را تنظیم می‌کنید و مراحل میتوز را کشف و ثبت می‌کنید.
+        </div>
+        <div class="field-group">
+          <label for="student-name-input">نام و نام خانوادگی دانش‌آموز:</label>
+          <input type="text" id="student-name-input" placeholder="مثال: سارا رضایی" />
+        </div>
+        <button class="btn" id="enter-lab-btn">ورود به آزمایشگاه</button>
+        <button class="btn btn-outline btn-sm hidden" id="reset-all-btn">شروع مجدد و پاک کردن داده‌های قبلی</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== محیط اصلی آزمایشگاه ==================== -->
+  <div id="lab-app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">م</div>
+        <div>
+          <div class="brand-title">آزمایشگاه مجازی زیست‌شناسی — میتوز در نوک ریشه پیاز</div>
+          <div class="brand-sub">زیست‌شناسی پایه دهم</div>
+        </div>
+      </div>
+      <div class="user-stats">
+        <span class="stat-pill">پژوهشگر: <span id="display-student-name"></span></span>
+        <span class="stat-pill score">امتیاز کل: <span id="total-score">۰</span> از ۱۰۰</span>
+        <button class="btn btn-outline btn-sm no-print" id="save-indicator-btn">ذخیره خودکار فعال</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs no-print" id="main-tabs">
+      <button class="tab-btn active" data-tab="station1">ایستگاه ۱: رشد ریشه</button>
+      <button class="tab-btn locked" data-tab="station2" id="tab-station2">ایستگاه ۲: نمونه‌برداری و لام 🔒</button>
+      <button class="tab-btn locked" data-tab="station3" id="tab-station3">ایستگاه ۳: میکروسکوپ تعاملی 🔒</button>
+      <button class="tab-btn" data-tab="simlab">شبیه‌سازی و کشف میتوز</button>
+      <button class="tab-btn" data-tab="notebook">دفترچه پژوهشگر</button>
+      <button class="tab-btn" data-tab="quiz">آزمون و گواهی دیجیتال</button>
+    </nav>
+
+    <main class="container">
+
+      <!-- ============ ایستگاه ۱: رشد ریشه پیاز ============ -->
+      <section id="station1" class="tab-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>ایستگاه اول: آماده‌سازی و رشد ریشه پیاز</h2>
+            <span class="stat-pill">امتیاز این بخش: <span id="score-s1">۰</span> از ۱۰</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="stage-box">
+                <svg id="growth-svg" viewBox="0 0 600 370" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.72)"/>
+                      <stop offset="50%" stop-color="rgba(200,235,248,0.28)"/>
+                      <stop offset="100%" stop-color="rgba(255,255,255,0.78)"/>
+                    </linearGradient>
+                    <radialGradient id="gOnion" cx="38%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#e5aa6c"/>
+                      <stop offset="65%" stop-color="#b96d2c"/>
+                      <stop offset="100%" stop-color="#844515"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- لیوان شیشه‌ای -->
+                  <g id="beaker-group" transform="translate(275,135)">
+                    <ellipse cx="75" cy="185" rx="70" ry="12" fill="rgba(0,0,0,0.12)"/>
+                    <!-- آب -->
+                    <rect id="water-rect" x="15" y="180" width="120" height="0" rx="8" fill="rgba(39, 158, 214, 0.42)"/>
+                    <ellipse id="water-surface" cx="75" cy="180" rx="60" ry="8" fill="rgba(125, 208, 245, 0.55)" opacity="0"/>
+                    <!-- بدنه شیشه -->
+                    <path d="M12 18 L18 178 Q75 192 132 178 L138 18 Z" fill="url(#gGlass)" stroke="#6d97ab" stroke-width="3"/>
+                    <ellipse cx="75" cy="18" rx="63" ry="10" fill="rgba(255,255,255,0.45)" stroke="#6d97ab" stroke-width="2.5"/>
+                    <!-- درجه‌بندی لیوان -->
+                    <g stroke="#5d8394" stroke-width="1.5" opacity="0.7">
+                      <line x1="25" y1="60" x2="40" y2="60"/>
+                      <line x1="25" y1="90" x2="45" y2="90"/>
+                      <line x1="25" y1="120" x2="40" y2="120"/>
+                      <line x1="25" y1="150" x2="45" y2="150"/>
+                    </g>
+                    <!-- گروه ریشه‌ها -->
+                    <g id="roots-container" transform="translate(75,26)"></g>
+                  </g>
+
+                  <!-- قطره‌چکان متحرک -->
+                  <g id="dropper-group" transform="translate(495,55)" style="transition: transform 0.6s ease;">
+                    <rect x="0" y="0" width="22" height="32" rx="11" fill="#c94b4b"/>
+                    <rect x="5" y="30" width="12" height="58" rx="4" fill="rgba(220,245,255,0.85)" stroke="#6d97ab" stroke-width="2"/>
+                    <polygon points="8,88 14,88 11,100" fill="rgba(220,245,255,0.85)" stroke="#6d97ab" stroke-width="1.5"/>
+                  </g>
+                  <!-- قطره آب -->
+                  <circle id="water-drop" cx="350" cy="128" r="5" fill="#279ed6" opacity="0"/>
+
+                  <!-- پیاز قابل کلیک -->
+                  <g id="onion-group" class="onion-clickable" transform="translate(60,225)">
+                    <ellipse cx="48" cy="96" rx="42" ry="8" fill="rgba(0,0,0,0.12)" id="onion-shadow"/>
+                    <path d="M48 0 C40 20 8 36 10 66 C12 88 28 96 48 96 C68 96 84 88 86 66 C88 36 56 20 48 0 Z" fill="url(#gOnion)" stroke="#6b3711" stroke-width="2"/>
+                    <path d="M48 12 C34 34 28 62 36 93" fill="none" stroke="rgba(255,235,205,0.38)" stroke-width="2"/>
+                    <path d="M48 12 C62 34 68 62 60 93" fill="none" stroke="rgba(90,40,10,0.28)" stroke-width="2"/>
+                    <ellipse cx="48" cy="93" rx="16" ry="5" fill="#8f633e"/>
+                  </g>
+
+                  <!-- برچسب روز و وضعیت -->
+                  <rect x="16" y="14" width="165" height="36" rx="10" fill="rgba(255,255,255,0.9)" stroke="#d5e1e6"/>
+                  <text id="growth-day-label" x="98" y="37" text-anchor="middle" font-size="14" font-weight="bold" fill="#094c79">وضعیت: آماده‌سازی</text>
+                </svg>
+              </div>
+
+              <div class="controls-row">
+                <button class="btn btn-sm" id="btn-add-water" disabled>۱. افزودن آب با قطره‌چکان</button>
+                <button class="btn btn-secondary btn-sm" id="btn-start-growth" disabled>شروع شبیه‌سازی رشد</button>
+                <button class="btn btn-outline btn-sm" id="btn-prev-day" disabled>روز قبل</button>
+                <button class="btn btn-outline btn-sm" id="btn-next-day" disabled>روز بعد</button>
+                <button class="btn btn-outline btn-sm" id="btn-toggle-play" disabled>توقف / ادامه</button>
+                <button class="btn btn-outline btn-sm" id="btn-zoom-root" disabled>بزرگ‌نمایی ریشه</button>
+                <button class="btn btn-outline btn-sm" id="btn-compare-days" disabled>مقایسه روز ۱ و ۴</button>
+              </div>
+
+              <div class="slider-wrap hidden" id="onion-height-wrap">
+                <label for="onion-height-slider">تنظیم ارتفاع پیاز روی لیوان (باید انتهای پیاز با سطح آب تماس داشته باشد): <strong id="contact-status">نامناسب</strong></label>
+                <input type="range" id="onion-height-slider" min="0" max="50" value="0" />
+              </div>
+
+              <!-- مقایسه روز اول و چهارم -->
+              <div id="compare-days-box" class="panel hidden" style="margin-top:12px; background:#f8fbfc;">
+                <h4 style="margin:0 0 8px; color:var(--primary-dark);">مقایسه آموزشی رشد ریشه: روز اول در برابر روز چهارم</h4>
+                <div class="grid-equal">
+                  <div style="text-align:center;">
+                    <svg viewBox="0 0 180 140" width="160">
+                      <path d="M55 20 Q90 36 125 20 L118 40 Q90 48 62 40 Z" fill="#b96d2c"/>
+                      <path d="M80 42 Q78 52 81 58 M92 43 Q93 55 90 60 M102 42 Q105 51 101 56" stroke="#c8d1c2" stroke-width="2.5" fill="none"/>
+                    </svg>
+                    <div><strong>روز اول:</strong> جوانه‌زنی و آغاز ریشه‌های بسیار کوتاه</div>
+                  </div>
+                  <div style="text-align:center;">
+                    <svg viewBox="0 0 180 140" width="160">
+                      <path d="M55 20 Q90 36 125 20 L118 40 Q90 48 62 40 Z" fill="#b96d2c"/>
+                      <g stroke="#d2dbc9" stroke-width="2.5" fill="none">
+                        <path d="M72 42 Q66 78 75 112"/>
+                        <path d="M84 43 Q80 86 88 124"/>
+                        <path d="M96 43 Q102 88 94 126"/>
+                        <path d="M108 42 Q115 80 105 114"/>
+                        <path d="M83 80 Q73 90 69 98" stroke-width="1.5"/>
+                        <path d="M98 84 Q108 94 114 102" stroke-width="1.5"/>
+                      </g>
+                    </svg>
+                    <div><strong>روز چهارم:</strong> طول مناسب و انشعابات قابل مشاهده برای نمونه‌برداری</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="info-box blue" id="s1-guide">
+                <strong>گام اول:</strong> روی پیاز قهوه‌ای کلیک کنید تا به صورت روان روی دهانه لیوان شیشه‌ای قرار بگیرد.
+              </div>
+
+              <div class="field-group">
+                <label for="s1-prediction">پیش‌بینی پژوهشگر (پیش از شروع رشد):</label>
+                <p style="margin:0; font-size:0.86rem; color:var(--muted);">به نظر تو پس از قرار گرفتن پیاز در آب، چه تغییری اتفاق می‌افتد؟</p>
+                <textarea id="s1-prediction" rows="2" placeholder="پیش‌بینی خود را اینجا بنویسید..."></textarea>
+                <button class="btn btn-outline btn-sm" id="btn-save-prediction">ثبت پیش‌بینی</button>
+              </div>
+
+              <div class="info-box warn" style="font-size:0.84rem;">
+                <strong>توجه علمی:</strong> روزهای ۱ تا ۴ در این شبیه‌سازی یک مدل آموزشی از رشد چندروزه هستند و زمان قطعی رشد همه پیازها محسوب نمی‌شوند.
+              </div>
+
+              <div class="field-group hidden" id="s1-final-q-wrap">
+                <label for="s1-final-q">پرسش پایانی ایستگاه اول:</label>
+                <p style="margin:0; font-size:0.86rem; color:var(--muted);">چرا نوک ریشه نسبت به بخش‌های قدیمی‌تر ریشه برای بررسی تقسیم سلولی مناسب‌تر است؟</p>
+                <textarea id="s1-final-q" rows="2" placeholder="پاسخ علمی خود را بنویسید..."></textarea>
+                <button class="btn btn-secondary btn-sm" id="btn-finish-s1">ثبت پاسخ و باز کردن ایستگاه دوم</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ایستگاه ۲: نمونه‌برداری و آماده‌سازی لام ============ -->
+      <section id="station2" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>ایستگاه دوم: نمونه‌برداری از نوک ریشه و آماده‌سازی لام</h2>
+            <span class="stat-pill">امتیاز نمونه‌برداری: <span id="score-s2a">۰</span>/۱۵ | لام: <span id="score-s2b">۰</span>/۲۰</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h3 style="margin:0 0 8px; color:var(--primary-dark);">الف) نمونه‌برداری از ناحیه مناسب ریشه</h3>
+              <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">
+                <strong>پرسش:</strong> کدام قسمت ریشه را برای مشاهده تقسیم سلولی انتخاب می‌کنی؟ روی بخش موردنظر ریشه کلیک کن.
+              </p>
+              <div class="stage-box" style="background:linear-gradient(180deg, #f3f8fa, #e3edf2);">
+                <svg id="root-sample-svg" viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg">
+                  <!-- بدنه ریشه بزرگ‌نمایی‌شده (افقی) -->
+                  <g transform="translate(30,45)">
+                    <!-- ناحیه تمایزیافته (چپ) -->
+                    <rect id="zone-diff" x="0" y="25" width="180" height="70" rx="8" fill="#e6e1d3" stroke="#b8af98" stroke-width="2" style="cursor:pointer;"/>
+                    <!-- ناحیه طویل‌شدن (وسط) -->
+                    <rect id="zone-elong" x="180" y="27" width="150" height="66" fill="#ebe7dc" stroke="#b8af98" stroke-width="2" style="cursor:pointer;"/>
+                    <!-- ناحیه مریستمی و کلاهک (راست) -->
+                    <path id="zone-meristem" d="M330 27 L415 30 Q458 60 415 90 L330 93 Z" fill="#f0dce7" stroke="#c28baa" stroke-width="2" style="cursor:pointer;"/>
+                    <path d="M428 36 Q470 60 428 84 Q442 60 428 36 Z" fill="#d9cbb0" stroke="#a69577" stroke-width="1.5" pointer-events="none"/>
+                    <!-- پنس و تیغ برش -->
+                    <g id="forceps-tool" transform="translate(370,-28)" opacity="0" style="transition:transform 0.6s, opacity 0.4s;">
+                      <path d="M0 0 L8 45 M16 0 L8 45" stroke="#485a64" stroke-width="3.5" fill="none"/>
+                    </g>
+                    <g id="blade-tool" transform="translate(378,110)" opacity="0" style="transition:transform 0.6s, opacity 0.4s;">
+                      <rect x="-18" y="0" width="36" height="14" rx="2" fill="#9fb2bd" stroke="#485a64" stroke-width="1.5"/>
+                    </g>
+                  </g>
+                  <text x="120" y="168" text-anchor="middle" font-size="12" fill="#5a6c77">بخش بالایی (قدیمی‌تر)</text>
+                  <text x="285" y="168" text-anchor="middle" font-size="12" fill="#5a6c77">بخش میانی</text>
+                  <text x="415" y="168" text-anchor="middle" font-size="12" fill="#5a6c77">بخش انتهایی (نوک)</text>
+                </svg>
+              </div>
+              <div id="sampling-feedback" class="info-box blue">برای بررسی، روی ناحیه موردنظر در تصویر ریشه کلیک کنید.</div>
+
+              <div id="meristem-compare" class="grid-equal hidden" style="margin-top:10px;">
+                <div class="info-box accent" style="margin:0;">
+                  <strong>ناحیه مریستمی (نوک ریشه):</strong><br/>سلول‌های کوچک، مکعبی/مستطیلی و متراکم با هسته درشت و فعالیت تقسیم سلولی بسیار بالا.
+                </div>
+                <div class="info-box blue" style="margin:0;">
+                  <strong>ناحیه تمایزیافته:</strong><br/>سلول‌های کشیده و بزرگ‌تر با واکوئل مرکزی بزرگ؛ تقسیم سلولی در آن بسیار کم یا متوقف است.
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 8px; color:var(--primary-dark);">ب) آماده‌سازی نمونه میکروسکوپی (لام)</h3>
+              <div class="info-box danger" style="font-size:0.84rem; margin-top:0;">
+                <strong>هشدار ایمنی:</strong> تمام عملیات شیمیایی در این بخش صرفاً شبیه‌سازی آموزشی هستند. در آزمایشگاه واقعی استفاده از دستکش و عینک ایمنی الزامی است.
+              </div>
+              <div id="prep-steps-list" style="display:flex; flex-direction:column; gap:8px;">
+                <button class="tool-btn" data-step="0" disabled>۱. انتقال نمونه به ظرف آماده‌سازی</button>
+                <button class="tool-btn" data-step="1" disabled>۲. نرم‌سازی مجازی با محلول رقیق HCl</button>
+                <button class="tool-btn" data-step="2" disabled>۳. شست‌وشوی مجازی با آب مقطر</button>
+                <button class="tool-btn" data-step="3" disabled>۴. انتقال بخش مریستمی به لام</button>
+                <button class="tool-btn" data-step="4" disabled>۵. افزودن رنگ استواورسئین (یا استواکارمین)</button>
+                <button class="tool-btn" data-step="5" disabled>۶. قرار دادن لامل روی نمونه</button>
+                <button class="tool-btn" data-step="6" disabled>۷. تکنیک اسکواش (فشار ملایم جهت پخش شدن سلول‌ها)</button>
+              </div>
+              <div id="prep-visual-result" class="info-box green hidden" style="margin-top:10px;"></div>
+              <button class="btn btn-secondary hidden" id="btn-go-station3" style="width:100%; margin-top:8px;">ورود به ایستگاه سوم (میکروسکوپ تعاملی)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ایستگاه ۳: میکروسکوپ تعاملی ============ -->
+      <section id="station3" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>ایستگاه سوم: میکروسکوپ نوری تعاملی و مشاهده سلول‌ها</h2>
+            <span class="stat-pill">امتیاز تنظیم میکروسکوپ: <span id="score-s3">۰</span> از ۱۵</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="microscope-view-wrap">
+                <canvas id="scope-canvas" width="420" height="420"></canvas>
+                <div class="scope-overlay-msg" id="scope-overlay">
+                  ابتدا لام را روی صفحه میکروسکوپ قرار دهید، گیره را ببندید، عدسی ۴x را انتخاب کنید و نور را روشن نمایید.
+                </div>
+              </div>
+              <p style="text-align:center; font-size:0.86rem; color:var(--muted); margin-top:8px;">
+                پس از وضوح تصویر، روی هر سلول مستطیلی کلیک کنید تا ویژگی‌های هسته و کروموزوم آن نمایش داده و در دفترچه ثبت شود.
+              </p>
+            </div>
+
+            <div>
+              <div class="controls-row" style="margin-top:0;">
+                <button class="btn btn-sm" id="btn-mount-slide">۱. قرار دادن لام</button>
+                <button class="btn btn-outline btn-sm" id="btn-toggle-clip" disabled>۲. بستن گیره</button>
+                <button class="btn btn-outline btn-sm" id="btn-light-toggle" disabled>۳. روشن کردن منبع نور</button>
+              </div>
+
+              <div class="controls-row">
+                <span style="font-size:0.88rem; font-weight:bold;">عدسی شیئی:</span>
+                <button class="btn btn-outline btn-sm obj-btn" data-mag="4" disabled>۴x</button>
+                <button class="btn btn-outline btn-sm obj-btn" data-mag="10" disabled>۱۰x</button>
+                <button class="btn btn-outline btn-sm obj-btn" data-mag="40" disabled>۴۰x</button>
+              </div>
+
+              <div class="slider-wrap">
+                <label>شدت روشنایی نور: <span id="val-light">۷۰</span>٪</label>
+                <input type="range" id="slider-light" min="20" max="120" value="75" disabled />
+              </div>
+              <div class="slider-wrap">
+                <label>پیچ تنظیم درشت (هدف حدود ۵۰): <span id="val-coarse">۱۰</span></label>
+                <input type="range" id="slider-coarse" min="0" max="100" value="10" disabled />
+              </div>
+              <div class="slider-wrap">
+                <label>پیچ تنظیم ظریف (هدف حدود ۵۵): <span id="val-fine">۱۰</span></label>
+                <input type="range" id="slider-fine" min="0" max="100" value="10" disabled />
+              </div>
+
+              <div class="grid-equal">
+                <div class="slider-wrap">
+                  <label>جابه‌جایی افقی صفحه (X)</label>
+                  <input type="range" id="slider-pan-x" min="-80" max="80" value="0" disabled />
+                </div>
+                <div class="slider-wrap">
+                  <label>جابه‌جایی عمودی صفحه (Y)</label>
+                  <input type="range" id="slider-pan-y" min="-80" max="80" value="0" disabled />
+                </div>
+              </div>
+
+              <div id="cell-inspector" class="info-box accent">
+                <strong>اطلاعات سلول انتخاب‌شده:</strong> روی یکی از سلول‌های درون میدان دید میکروسکوپ کلیک کنید.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ شبیه‌سازی علمی، کشف، مقایسه و ترتیب مراحل ============ -->
+      <section id="simlab" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>شبیه‌سازی علمی، کشف مراحل، مقایسه و ترتیب میتوز</h2>
+            <span class="stat-pill">امتیاز شناسایی مراحل: <span id="score-sim">۰</span> از ۲۰</span>
+          </div>
+
+          <div class="subtabs">
+            <button class="btn btn-sm" data-subtab="sim-anim">شبیه‌سازی متحرک ۶ مرحله</button>
+            <button class="btn btn-outline btn-sm" data-subtab="sim-discover">کشف مراحل (بدون عنوان)</button>
+            <button class="btn btn-outline btn-sm" data-subtab="sim-compare">آزمایش مقایسه‌ای دو سلول</button>
+            <button class="btn btn-outline btn-sm" data-subtab="sim-order">مرتب‌سازی ترتیب مراحل</button>
+          </div>
+
+          <!-- زیربخش ۱: شبیه‌سازی متحرک -->
+          <div id="sim-anim" class="subtab-panel">
+            <div class="grid-2">
+              <div style="text-align:center;">
+                <canvas id="mitosis-sim-canvas" width="460" height="290" style="width:100%; max-width:480px; border:1.5px solid var(--border); border-radius:14px; background:#fdf6fa;"></canvas>
+                <div class="controls-row" style="justify-content:center;">
+                  <button class="btn btn-sm" id="sim-play-btn">پخش / توقف</button>
+                  <button class="btn btn-outline btn-sm sim-stage-btn" data-stage="0">اینترفاز</button>
+                  <button class="btn btn-outline btn-sm sim-stage-btn" data-stage="1">پروفاز</button>
+                  <button class="btn btn-outline btn-sm sim-stage-btn" data-stage="2">متافاز</button>
+                  <button class="btn btn-outline btn-sm sim-stage-btn" data-stage="3">آنافاز</button>
+                  <button class="btn btn-outline btn-sm sim-stage-btn" data-stage="4">تلوفاز</button>
+                  <button class="btn btn-outline btn-sm sim-stage-btn" data-stage="5">سیتوکینز</button>
+                </div>
+                <div class="slider-wrap">
+                  <label>پیشرفت چرخه سلولی (نمایش ساده‌شده؛ در سلول واقعی پیاز ۲n=۱۶ کروموزوم وجود دارد):</label>
+                  <input type="range" id="sim-progress" min="0" max="599" value="0" />
+                </div>
+              </div>
+              <div>
+                <div id="sim-stage-info" class="info-box blue"></div>
+                <div class="info-box warn">
+                  <strong>نکته کلیدی ژنتیکی:</strong> سلول‌های پیاز دارای <strong>۲n=۱۶</strong> کروموزوم هستند. در این انیمیشن برای وضوح بیشتر از <strong>نمایش ساده‌شده (۴ کروموزوم)</strong> استفاده شده است و در آنافاز، کروماتیدهای خواهری کاملاً متقارن به دو قطب مخالف می‌روند.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- زیربخش ۲: کشف مراحل -->
+          <div id="sim-discover" class="subtab-panel hidden">
+            <div class="grid-2">
+              <div style="text-align:center;">
+                <canvas id="discover-canvas" width="320" height="240" style="width:100%; max-width:340px; border:2px solid #c992b3; border-radius:14px; background:#fdf6fa;"></canvas>
+                <div class="controls-row" style="justify-content:center;">
+                  <button class="btn btn-outline btn-sm" id="btn-next-mystery">سلول بعدی</button>
+                </div>
+              </div>
+              <div>
+                <p><strong>به شکل هسته و کروموزوم‌ها دقت کن. فکر می‌کنی این سلول در چه مرحله‌ای قرار دارد؟</strong></p>
+                <div class="controls-row">
+                  <button class="btn btn-outline discover-opt" data-guess="اینترفاز">اینترفاز</button>
+                  <button class="btn btn-outline discover-opt" data-guess="پروفاز">پروفاز</button>
+                  <button class="btn btn-outline discover-opt" data-guess="متافاز">متافاز</button>
+                  <button class="btn btn-outline discover-opt" data-guess="آنافاز">آنافاز</button>
+                  <button class="btn btn-outline discover-opt" data-guess="تلوفاز">تلوفاز</button>
+                </div>
+                <div id="discover-feedback" class="info-box blue">یک گزینه را انتخاب کنید.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- زیربخش ۳: آزمایش مقایسه‌ای دو سلول -->
+          <div id="sim-compare" class="subtab-panel hidden">
+            <p style="margin-top:0;">دو سلول را در کنار هم مقایسه کنید و به پرسش‌های تحلیلی پاسخ دهید:</p>
+            <div class="grid-equal" id="compare-cards"></div>
+            <div id="compare-questions" style="margin-top:12px;">
+              <div class="info-box blue" id="cmp-q-box"></div>
+              <div class="controls-row">
+                <button class="btn btn-outline btn-sm" id="cmp-choose-a">سلول الف (متافاز)</button>
+                <button class="btn btn-outline btn-sm" id="cmp-choose-b">سلول ب (آنافاز)</button>
+                <button class="btn btn-outline btn-sm" id="cmp-choose-c">سلول ج (اینترفاز)</button>
+                <button class="btn btn-outline btn-sm" id="cmp-choose-d">سلول د (تلوفاز)</button>
+              </div>
+              <div id="cmp-feedback" class="info-box green hidden"></div>
+            </div>
+          </div>
+
+          <!-- زیربخش ۴: ترتیب مراحل -->
+          <div id="sim-order" class="subtab-panel hidden">
+            <p style="margin-top:0;">کارت‌ها را با دکمه‌های «چپ / راست» در ترتیب صحیح قرار دهید (از چپ به راست: اینترفاز تا سیتوکینز):</p>
+            <div id="sort-container" class="sort-list"></div>
+            <div class="controls-row">
+              <button class="btn btn-secondary" id="btn-check-order">بررسی ترتیب انتخابی</button>
+              <button class="btn btn-outline" id="btn-shuffle-order">به‌هم ریختن دوباره</button>
+            </div>
+            <div id="order-feedback" class="info-box blue hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ دفترچه پژوهشگر ============ -->
+      <section id="notebook" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>دفترچه پژوهشگر</h2>
+            <span class="stat-pill">ذخیره خودکار در مرورگر</span>
+          </div>
+
+          <div class="field-group">
+            <label for="nb-hypothesis">بخش اول: فرضیه</label>
+            <textarea id="nb-hypothesis" rows="2" placeholder="پیش‌بینی می‌کنم سلول‌های نوک ریشه پیاز به دلیل .......... برای مشاهده میتوز مناسب باشند."></textarea>
+          </div>
+
+          <h3 style="color:var(--primary-dark); margin:16px 0 8px;">بخش دوم: جدول مشاهدات رشد ریشه</h3>
+          <table>
+            <thead>
+              <tr><th>روز</th><th>تغییرات قابل مشاهده</th><th>یادداشت دانش‌آموز</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>روز اول</td><td>آغاز تشکیل ریشه‌های سفید و کوتاه</td><td><input type="text" class="nb-growth" data-day="1" placeholder="یادداشت روز اول..." /></td></tr>
+              <tr><td>روز دوم</td><td>افزایش طول ریشه‌ها</td><td><input type="text" class="nb-growth" data-day="2" placeholder="یادداشت روز دوم..." /></td></tr>
+              <tr><td>روز سوم</td><td>بلندتر شدن و مشاهده انشعابات</td><td><input type="text" class="nb-growth" data-day="3" placeholder="یادداشت روز سوم..." /></td></tr>
+              <tr><td>روز چهارم</td><td>رسیدن به طول مناسب نمونه‌برداری</td><td><input type="text" class="nb-growth" data-day="4" placeholder="یادداشت روز چهارم..." /></td></tr>
+            </tbody>
+          </table>
+
+          <h3 style="color:var(--primary-dark); margin:16px 0 8px;">بخش سوم: سلول‌های ثبت‌شده از میکروسکوپ</h3>
+          <div id="nb-cells-list" class="info-box blue">هنوز سلولی از میدان دید میکروسکوپ انتخاب نشده است.</div>
+
+          <h3 style="color:var(--primary-dark); margin:16px 0 8px;">بخش چهارم: پاسخ به ۱۰ پرسش پژوهشی</h3>
+          <div id="nb-questions-container" class="grid-equal"></div>
+        </div>
+      </section>
+
+      <!-- ============ آزمون و گواهی دیجیتال ============ -->
+      <section id="quiz" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>آزمون پژوهشگر (۱۰ سؤالی) و گواهی دیجیتال</h2>
+            <span class="stat-pill">امتیاز آزمون: <span id="score-quiz">۰</span> از ۲۰</span>
+          </div>
+
+          <div id="quiz-container"></div>
+          <div class="controls-row no-print">
+            <button class="btn btn-secondary" id="btn-submit-quiz">ثبت نهایی آزمون و صدور گواهی</button>
+          </div>
+          <div id="quiz-summary" class="info-box blue hidden"></div>
+
+          <div id="certificate-box" class="certificate hidden">
+            <span class="badge">گواهی پایان پژوهش آزمایشگاهی</span>
+            <h3>گواهی دیجیتال پژوهشگر زیست‌شناسی</h3>
+            <p>گواهی می‌شود دانش‌آموز گرامی:</p>
+            <div class="cert-name" id="cert-student-name"></div>
+            <p>با موفقیت تمامی مراحل «آزمایشگاه مجازی بررسی تقسیم سلولی میتوز در نوک ریشه پیاز» را با امتیاز کل:</p>
+            <h2 style="color:var(--primary); font-size:2rem; margin:6px 0;"><span id="cert-total-score">۰</span> از ۱۰۰</h2>
+            <p id="cert-breakdown" style="font-size:0.9rem; color:var(--muted);"></p>
+            <button class="btn no-print" onclick="window.print()">چاپ گواهی دیجیتال</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mitosis_lab_state_v1';
+      const faDigits = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+      const defaultState = {
+        studentName: '',
+        scores: { s1: 0, s2a: 0, s2b: 0, s3: 0, sim: 0, quiz: 0 },
+        s1: { onionPlaced: false, waterAdded: false, onionHeight: 0, prediction: '', growthStarted: false, day: 0, finalQ: '', completed: false },
+        s2: { sampled: false, prepStep: 0, completed: false },
+        s3: { mounted: false, clipped: false, lightOn: false, mag: 0, light: 75, coarse: 10, fine: 10, panX: 0, panY: 0, focusedOnce: false, loggedCells: [] },
+        sim: { discovered: [] },
+        nb: { hypothesis: '', growthNotes: {1:'',2:'',3:'',4:''}, q: Array(10).fill('') },
+        quiz: { answers: {}, submitted: false }
+      };
+
+      let state = loadState();
+      let growthTimer = null;
+      let simTimer = null;
+      let simPlaying = true;
+      let currentMysteryIdx = 0;
+
+      const stageData = [
+        { key: 'اینترفاز', title: 'اینترفاز (جزو مراحل اصلی میتوز نیست)', desc: 'هسته مشخص با پوشش هسته سالم، کروماتین پراکنده و هستک قابل مشاهده است. سلول رشد می‌کند و DNA خود را پیش از تقسیم همانندسازی می‌کند.' },
+        { key: 'پروفاز', title: 'پروفاز', desc: 'کروماتین متراکم شده و کروموزوم‌ها قابل مشاهده می‌شوند. وضوح هستک کاهش یافته، پوشش هسته به‌تدریج ناپدید می‌شود و دوک تقسیم شکل می‌گیرد.' },
+        { key: 'متافاز', title: 'متافاز', desc: 'کروموزوم‌ها در صفحه استوایی سلول ردیف می‌شوند و رشته‌های دوک به ناحیه سانترومر متصل می‌شوند.' },
+        { key: 'آنافاز', title: 'آنافاز', desc: 'کروماتیدهای خواهری از هم جدا شده و توسط رشته‌های دوک به سمت قطب‌های مخالف سلول کشیده می‌شوند.' },
+        { key: 'تلوفاز', title: 'تلوفاز', desc: 'کروموزوم‌ها به قطب‌ها می‌رسند، پوشش هسته‌های جدید تشکیل می‌شود، تراکم کروموزوم‌ها کم شده و تشکیل صفحه سلولی آغاز می‌شود.' },
+        { key: 'سیتوکینز', title: 'سیتوکینز', desc: 'صفحه سلولی از مرکز به سمت دیواره‌ها گسترش می‌یابد و دو سلول دختر با دیواره جدید و اطلاعات ژنتیکی یکسان ایجاد می‌شوند.' }
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          return Object.assign(structuredClone(defaultState), JSON.parse(raw));
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        updateScoreUI();
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      function totalScore() {
+        const s = state.scores;
+        return s.s1 + s.s2a + s.s2b + s.s3 + s.sim + s.quiz;
+      }
+
+      function updateScoreUI() {
+        document.getElementById('total-score').textContent = faDigits(totalScore());
+        document.getElementById('score-s1').textContent = faDigits(state.scores.s1);
+        document.getElementById('score-s2a').textContent = faDigits(state.scores.s2a);
+        document.getElementById('score-s2b').textContent = faDigits(state.scores.s2b);
+        document.getElementById('score-s3').textContent = faDigits(state.scores.s3);
+        document.getElementById('score-sim').textContent = faDigits(state.scores.sim);
+        document.getElementById('score-quiz').textContent = faDigits(state.scores.quiz);
+
+        const t2 = document.getElementById('tab-station2');
+        const t3 = document.getElementById('tab-station3');
+        if (state.s1.completed) { t2.classList.remove('locked'); t2.textContent = 'ایستگاه ۲: نمونه‌برداری و لام'; }
+        if (state.s2.completed) { t3.classList.remove('locked'); t3.textContent = 'ایستگاه ۳: میکروسکوپ تعاملی'; }
+      }
+
+      // ==================== ورود ====================
+      if (state.studentName) {
+        document.getElementById('student-name-input').value = state.studentName;
+        document.getElementById('reset-all-btn').classList.remove('hidden');
+      }
+
+      document.getElementById('enter-lab-btn').addEventListener('click', () => {
+        const name = document.getElementById('student-name-input').value.trim();
+        if (!name) { toast('لطفاً نام خود را برای ورود به آزمایشگاه وارد کنید.'); return; }
+        state.studentName = name;
+        saveState();
+        startLab();
+      });
+
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+
+      function startLab() {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('lab-app').classList.remove('hidden');
+        document.getElementById('display-student-name').textContent = state.studentName;
+        updateScoreUI();
+        restoreStation1();
+        restoreStation2();
+        restoreStation3();
+        initSimLab();
+        initNotebook();
+        initQuiz();
+      }
+
+      // ناوبری تب‌ها
+      document.querySelectorAll('#main-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          if (tab === 'station2' && !state.s1.completed) { toast('ابتدا آزمایش ایستگاه اول (رشد ریشه) را کامل کنید.'); return; }
+          if (tab === 'station3' && !state.s2.completed) { toast('ابتدا نمونه‌برداری و آماده‌سازی لام را در ایستگاه دوم کامل کنید.'); return; }
+          switchTab(tab);
+        });
+      });
+
+      function switchTab(id) {
+        document.querySelectorAll('#main-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== id));
+        if (id === 'station3') drawScope();
+      }
+
+      // ==================== ایستگاه ۱: رشد ریشه ====================
+      const onionGroup = document.getElementById('onion-group');
+      const waterRect = document.getElementById('water-rect');
+      const waterSurface = document.getElementById('water-surface');
+      const onionHeightSlider = document.getElementById('onion-height-slider');
+
+      onionGroup.addEventListener('click', () => {
+        if (state.s1.onionPlaced) return;
+        state.s1.onionPlaced = true;
+        saveState();
+        restoreStation1();
+        toast('پیاز با موفقیت روی دهانه لیوان قرار گرفت. حالا آب اضافه کنید.');
+      });
+
+      document.getElementById('btn-add-water').addEventListener('click', () => {
+        if (!state.s1.onionPlaced || state.s1.waterAdded) return;
+        const dropper = document.getElementById('dropper-group');
+        const drop = document.getElementById('water-drop');
+        dropper.setAttribute('transform', 'translate(339,20)');
+        setTimeout(() => {
+          drop.setAttribute('opacity', '1');
+          let h = 0;
+          const iv = setInterval(() => {
+            h += 14;
+            const y = 180 - h;
+            waterRect.setAttribute('y', y);
+            waterRect.setAttribute('height', h);
+            waterSurface.setAttribute('cy', y);
+            waterSurface.setAttribute('opacity', '1');
+            drop.setAttribute('cy', 120 + (h % 45));
+            if (h >= 140) {
+              clearInterval(iv);
+              drop.setAttribute('opacity', '0');
+              dropper.setAttribute('transform', 'translate(495,55)');
+              state.s1.waterAdded = true;
+              saveState();
+              restoreStation1();
+              toast('آب به لیوان اضافه شد. اکنون ارتفاع پیاز را تنظیم کنید.');
+            }
+          }, 90);
+        }, 550);
+      });
+
+      onionHeightSlider.addEventListener('input', () => {
+        state.s1.onionHeight = Number(onionHeightSlider.value);
+        saveState();
+        applyOnionPosition();
+      });
+
+      function applyOnionPosition() {
+        if (!state.s1.onionPlaced) return;
+        const y = 55 + state.s1.onionHeight * 0.6;
+        onionGroup.setAttribute('transform', `translate(302, ${y})`);
+        document.getElementById('onion-shadow').setAttribute('opacity', '0');
+        const ok = state.s1.waterAdded && state.s1.onionHeight >= 22 && state.s1.onionHeight <= 42;
+        const st = document.getElementById('contact-status');
+        st.textContent = ok ? 'مناسب (تماس دقیق با سطح آب)' : 'نامناسب — انتهای پیاز را دقیقاً روی سطح آب تنظیم کنید';
+        st.style.color = ok ? 'var(--ok)' : 'var(--warn)';
+        document.getElementById('btn-start-growth').disabled = !ok || state.s1.growthStarted;
+      }
+
+      document.getElementById('btn-save-prediction').addEventListener('click', () => {
+        state.s1.prediction = document.getElementById('s1-prediction').value.trim();
+        saveState();
+        toast('پیش‌بینی شما ثبت شد.');
+      });
+
+      document.getElementById('btn-start-growth').addEventListener('click', () => {
+        if (!state.s1.waterAdded) return;
+        state.s1.growthStarted = true;
+        state.s1.day = 1;
+        saveState();
+        restoreStation1();
+        startAutoGrowth();
+      });
+
+      function startAutoGrowth() {
+        clearInterval(growthTimer);
+        growthTimer = setInterval(() => {
+          if (state.s1.day < 4) {
+            state.s1.day++;
+            saveState();
+            renderRoots(state.s1.day);
+          } else {
+            clearInterval(growthTimer);
+            document.getElementById('s1-final-q-wrap').classList.remove('hidden');
+          }
+        }, 1800);
+      }
+
+      document.getElementById('btn-prev-day').addEventListener('click', () => {
+        if (state.s1.day > 1) { state.s1.day--; saveState(); renderRoots(state.s1.day); }
+      });
+      document.getElementById('btn-next-day').addEventListener('click', () => {
+        if (state.s1.day < 4) { state.s1.day++; saveState(); renderRoots(state.s1.day); }
+        if (state.s1.day === 4) document.getElementById('s1-final-q-wrap').classList.remove('hidden');
+      });
+      document.getElementById('btn-toggle-play').addEventListener('click', () => {
+        if (growthTimer) { clearInterval(growthTimer); growthTimer = null; toast('رشد متوقف شد.'); }
+        else { startAutoGrowth(); toast('رشد ادامه یافت.'); }
+      });
+      document.getElementById('btn-zoom-root').addEventListener('click', () => {
+        const svg = document.getElementById('growth-svg');
+        const zoomed = svg.getAttribute('viewBox') !== '0 0 600 370';
+        svg.setAttribute('viewBox', zoomed ? '0 0 600 370' : '240 135 220 175');
+      });
+      document.getElementById('btn-compare-days').addEventListener('click', () => {
+        document.getElementById('compare-days-box').classList.toggle('hidden');
+      });
+
+      document.getElementById('btn-finish-s1').addEventListener('click', () => {
+        const ans = document.getElementById('s1-final-q').value.trim();
+        if (ans.length < 5) { toast('لطفاً پاسخ علمی خود را به پرسش پایانی بنویسید.'); return; }
+        state.s1.finalQ = ans;
+        state.s1.completed = true;
+        state.scores.s1 = 10;
+        saveState();
+        toast('ایستگاه اول کامل شد و ایستگاه دوم باز گردید!');
+        switchTab('station2');
+      });
+
+      function renderRoots(day) {
+        const g = document.getElementById('roots-container');
+        g.innerHTML = '';
+        const lbl = document.getElementById('growth-day-label');
+        if (day <= 0) { lbl.textContent = 'وضعیت: آماده‌سازی'; return; }
+        const names = ['', 'روز اول: آغاز ریشه‌های کوتاه', 'روز دوم: افزایش طول', 'روز سوم: انشعابات ریشه', 'روز چهارم: آماده نمونه‌برداری'];
+        lbl.textContent = names[day];
+        const count = day === 1 ? 5 : day === 2 ? 7 : 9;
+        const lenBase = day * 28;
+        for (let i = 0; i < count; i++) {
+          const x = (i - (count - 1) / 2) * 8;
+          const curve = (i % 2 === 0 ? -1 : 1) * (6 + day * 2);
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${x} 0 Q ${x + curve} ${lenBase * 0.55} ${x * 1.15} ${lenBase + (i % 3) * 8}`);
+          path.setAttribute('stroke', '#f2f5e6');
+          path.setAttribute('stroke-width', '2.6');
+          path.setAttribute('fill', 'none');
+          g.appendChild(path);
+          if (day >= 3 && i % 2 === 0) {
+            const br = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            br.setAttribute('d', `M ${x + curve * 0.5} ${lenBase * 0.5} Q ${x + curve * 1.6} ${lenBase * 0.65} ${x + curve * 2} ${lenBase * 0.78}`);
+            br.setAttribute('stroke', '#eef2e1');
+            br.setAttribute('stroke-width', '1.4');
+            br.setAttribute('fill', 'none');
+            g.appendChild(br);
+          }
+        }
+      }
+
+      function restoreStation1() {
+        document.getElementById('s1-prediction').value = state.s1.prediction || '';
+        document.getElementById('s1-final-q').value = state.s1.finalQ || '';
+        if (state.s1.onionPlaced) {
+          document.getElementById('btn-add-water').disabled = state.s1.waterAdded;
+          document.getElementById('s1-guide').innerHTML = '<strong>گام دوم:</strong> روی دکمه «افزودن آب با قطره‌چکان» کلیک کنید تا سطح آب بالا بیاید.';
+          applyOnionPosition();
+        }
+        if (state.s1.waterAdded) {
+          waterRect.setAttribute('y', 40); waterRect.setAttribute('height', 140);
+          waterSurface.setAttribute('cy', 40); waterSurface.setAttribute('opacity', '1');
+          document.getElementById('onion-height-wrap').classList.remove('hidden');
+          onionHeightSlider.value = state.s1.onionHeight;
+          document.getElementById('s1-guide').innerHTML = '<strong>گام سوم:</strong> با اسلایدر ارتفاع، انتهای پیاز را دقیقاً روی سطح آب تنظیم کنید، سپس رشد را شروع کنید.';
+          applyOnionPosition();
+        }
+        if (state.s1.growthStarted) {
+          ['btn-prev-day','btn-next-day','btn-toggle-play','btn-zoom-root','btn-compare-days'].forEach(id => document.getElementById(id).disabled = false);
+          renderRoots(state.s1.day);
+          if (state.s1.day >= 4) document.getElementById('s1-final-q-wrap').classList.remove('hidden');
+        }
+      }
+
+      // ==================== ایستگاه ۲: نمونه‌برداری و لام ====================
+      const prepNotes = [
+        'نمونه نوک ریشه با پنس به ظرف آماده‌سازی منتقل شد.',
+        'بافت ریشه با محلول رقیق HCl نرم شد تا سلول‌ها راحت‌تر از هم جدا شوند.',
+        'نمونه با آب مقطر شست‌وشو داده شد تا اثر اسید خنثی شود.',
+        'بخش مریستمی (۲ میلی‌متر انتهایی) روی لام شیشه‌ای قرار گرفت.',
+        'رنگ استواورسئین افزوده شد تا کروموزوم‌ها به رنگ صورتی-بنفش/ارغوانی دیده شوند.',
+        'لامل با زاویه ملایم روی نمونه قرار گرفت تا حباب هوا ایجاد نشود.',
+        'تکنیک اسکواش انجام شد؛ سلول‌ها در یک لایه نازک و شفاف پخش شدند.'
+      ];
+
+      document.getElementById('zone-diff').addEventListener('click', () => {
+        document.getElementById('sampling-feedback').className = 'info-box danger';
+        document.getElementById('sampling-feedback').textContent = 'انتخاب اشتباه! در بخش قدیمی‌تر (تمایزیافته) سلول‌ها بزرگ و کشیده شده‌اند و تقسیم سلولی بسیار کمی دارند.';
+      });
+      document.getElementById('zone-elong').addEventListener('click', () => {
+        document.getElementById('sampling-feedback').className = 'info-box warn';
+        document.getElementById('sampling-feedback').textContent = 'نزدیک شدید! این ناحیه محل طویل‌شدن سلول‌هاست؛ برای بیشترین تقسیم سلولی به بخش انتهایی‌تر (نوک) بروید.';
+      });
+      document.getElementById('zone-meristem').addEventListener('click', () => {
+        document.getElementById('forceps-tool').setAttribute('opacity', '1');
+        document.getElementById('blade-tool').setAttribute('opacity', '1');
+        setTimeout(() => {
+          document.getElementById('forceps-tool').setAttribute('transform', 'translate(370,10)');
+          document.getElementById('blade-tool').setAttribute('transform', 'translate(378,78)');
+        }, 100);
+        state.s2.sampled = true;
+        state.scores.s2a = 15;
+        saveState();
+        restoreStation2();
+        toast('آفرین! ناحیه مریستمی انتخاب شد و ۲ میلی‌متر از نوک ریشه جدا گردید.');
+      });
+
+      document.querySelectorAll('#prep-steps-list .tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const step = Number(btn.dataset.step);
+          if (step !== state.s2.prepStep) return;
+          state.s2.prepStep++;
+          const res = document.getElementById('prep-visual-result');
+          res.classList.remove('hidden');
+          res.textContent = prepNotes[step];
+          if (state.s2.prepStep === 7) {
+            state.s2.completed = true;
+            state.scores.s2b = 20;
+            toast('آماده‌سازی لام با موفقیت انجام شد! ایستگاه میکروسکوپ باز شد.');
+          }
+          saveState();
+          restoreStation2();
+        });
+      });
+
+      document.getElementById('btn-go-station3').addEventListener('click', () => switchTab('station3'));
+
+      function restoreStation2() {
+        if (state.s2.sampled) {
+          document.getElementById('sampling-feedback').className = 'info-box green';
+          document.getElementById('sampling-feedback').textContent = 'درست است! «در ناحیه مریستمی، سلول‌ها فعالیت تقسیم سلولی بیشتری دارند.» ۲ میلی‌متر از نوک ریشه برش داده شد.';
+          document.getElementById('meristem-compare').classList.remove('hidden');
+        }
+        document.querySelectorAll('#prep-steps-list .tool-btn').forEach(btn => {
+          const s = Number(btn.dataset.step);
+          btn.classList.toggle('done', s < state.s2.prepStep);
+          btn.classList.toggle('active', state.s2.sampled && s === state.s2.prepStep);
+          btn.disabled = !state.s2.sampled || s !== state.s2.prepStep;
+        });
+        document.getElementById('btn-go-station3').classList.toggle('hidden', !state.s2.completed);
+      }
+
+      // ==================== ایستگاه ۳: میکروسکوپ تعاملی ====================
+      const scopeCanvas = document.getElementById('scope-canvas');
+      const scopeCtx = scopeCanvas.getContext('2d');
+      const scopeCells = [];
+      const phasesCycle = ['اینترفاز','اینترفاز','پروفاز','متافاز','آنافاز','تلوفاز','سیتوکینز','اینترفاز'];
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 6; c++) {
+          scopeCells.push({
+            id: `سلول-${faDigits(r+1)}-${faDigits(c+1)}`,
+            x: c * 68 + 16,
+            y: r * 54 + 26,
+            w: 60, h: 46,
+            phase: phasesCycle[(r * 3 + c * 5) % phasesCycle.length]
+          });
+        }
+      }
+
+      document.getElementById('btn-mount-slide').addEventListener('click', () => {
+        state.s3.mounted = true; saveState(); restoreStation3(); toast('لام روی صفحه میکروسکوپ قرار گرفت.');
+      });
+      document.getElementById('btn-toggle-clip').addEventListener('click', () => {
+        state.s3.clipped = true; saveState(); restoreStation3(); toast('گیره‌ها بسته شدند.');
+      });
+      document.getElementById('btn-light-toggle').addEventListener('click', () => {
+        state.s3.lightOn = true; saveState(); restoreStation3(); toast('منبع نور روشن شد.');
+      });
+      document.querySelectorAll('.obj-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.s3.mag = Number(b.dataset.mag); saveState(); restoreStation3(); drawScope();
+        });
+      });
+
+      ['slider-light','slider-coarse','slider-fine','slider-pan-x','slider-pan-y'].forEach(id => {
+        document.getElementById(id).addEventListener('input', e => {
+          const val = Number(e.target.value);
+          if (id === 'slider-light') state.s3.light = val;
+          if (id === 'slider-coarse') state.s3.coarse = val;
+          if (id === 'slider-fine') state.s3.fine = val;
+          if (id === 'slider-pan-x') state.s3.panX = val;
+          if (id === 'slider-pan-y') state.s3.panY = val;
+          document.getElementById('val-light').textContent = faDigits(state.s3.light);
+          document.getElementById('val-coarse').textContent = faDigits(state.s3.coarse);
+          document.getElementById('val-fine').textContent = faDigits(state.s3.fine);
+          const err = Math.abs(state.s3.coarse - 50) + Math.abs(state.s3.fine - 55);
+          if (state.s3.lightOn && state.s3.mag >= 4 && err < 18 && !state.s3.focusedOnce) {
+            state.s3.focusedOnce = true;
+            state.scores.s3 = 15;
+            toast('آفرین! فوکوس میکروسکوپ شفاف شد (۱۵ امتیاز). روی سلول‌ها کلیک کنید.');
+          }
+          saveState();
+          drawScope();
+        });
+      });
+
+      function restoreStation3() {
+        document.getElementById('btn-toggle-clip').disabled = !state.s3.mounted;
+        document.getElementById('btn-light-toggle').disabled = !state.s3.clipped;
+        document.querySelectorAll('.obj-btn').forEach(b => {
+          b.disabled = !state.s3.lightOn;
+          b.classList.toggle('btn', Number(b.dataset.mag) === state.s3.mag);
+          b.classList.toggle('btn-outline', Number(b.dataset.mag) !== state.s3.mag);
+        });
+        ['slider-light','slider-coarse','slider-fine','slider-pan-x','slider-pan-y'].forEach(id => {
+          document.getElementById(id).disabled = !(state.s3.lightOn && state.s3.mag > 0);
+        });
+        document.getElementById('scope-overlay').classList.toggle('hidden', state.s3.lightOn && state.s3.mag > 0);
+        drawScope();
+      }
+
+      function drawCellShape(ctx, x, y, w, h, phase, simplified) {
+        ctx.save();
+        ctx.fillStyle = simplified ? '#fdf0f7' : '#f4d9e8';
+        ctx.strokeStyle = simplified ? '#7b2f60' : '#a8658f';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        const cx = x + w / 2, cy = y + h / 2;
+        ctx.fillStyle = '#5e1a48';
+        ctx.strokeStyle = '#5e1a48';
+
+        if (phase === 'اینترفاز') {
+          ctx.beginPath(); ctx.arc(cx, cy, Math.min(w, h) * 0.28, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(94,26,72,0.75)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + 3, cy - 2, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#2d0921'; ctx.fill();
+        } else if (phase === 'پروفاز') {
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.arc(cx, cy, Math.min(w, h) * 0.3, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          for (let i = 0; i < 4; i++) {
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(cx - 8 + i * 5, cy - 6);
+            ctx.lineTo(cx - 3 + i * 5, cy + 7);
+            ctx.stroke();
+          }
+        } else if (phase === 'متافاز') {
+          ctx.lineWidth = 3;
+          for (let i = -1.5; i <= 1.5; i += 1) {
+            ctx.beginPath();
+            ctx.moveTo(cx + i * 8, cy - 6); ctx.lineTo(cx + i * 8, cy + 6);
+            ctx.stroke();
+          }
+        } else if (phase === 'آنافاز') {
+          ctx.lineWidth = 2.8;
+          for (let i = -1; i <= 1; i++) {
+            ctx.beginPath(); ctx.moveTo(cx - 10, cy + i * 7); ctx.lineTo(cx - 16, cy + i * 7); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(cx + 10, cy + i * 7); ctx.lineTo(cx + 16, cy + i * 7); ctx.stroke();
+          }
+        } else if (phase === 'تلوفاز') {
+          ctx.beginPath(); ctx.arc(cx - 14, cy, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + 14, cy, 7, 0, Math.PI * 2); ctx.fill();
+        } else if (phase === 'سیتوکینز') {
+          ctx.beginPath(); ctx.arc(cx - 15, cy, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + 15, cy, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#7b2f60'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(cx, y + 3); ctx.lineTo(cx, y + h - 3); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawScope() {
+        if (!state.s3.lightOn || !state.s3.mag) return;
+        const scale = state.s3.mag === 4 ? 0.95 : state.s3.mag === 10 ? 1.45 : 2.1;
+        const blur = Math.max(0, (Math.abs(state.s3.coarse - 50) + Math.abs(state.s3.fine - 55)) / 7);
+        scopeCanvas.style.filter = `blur(${blur.toFixed(1)}px) brightness(${state.s3.light / 75})`;
+
+        scopeCtx.clearRect(0, 0, 420, 420);
+        scopeCtx.fillStyle = '#f9eaf2';
+        scopeCtx.fillRect(0, 0, 420, 420);
+        scopeCtx.save();
+        scopeCtx.translate(210 + state.s3.panX, 210 + state.s3.panY);
+        scopeCtx.scale(scale, scale);
+        scopeCtx.translate(-210, -210);
+        scopeCells.forEach(c => drawCellShape(scopeCtx, c.x, c.y, c.w, c.h, c.phase, false));
+        scopeCtx.restore();
+      }
+
+      scopeCanvas.addEventListener('click', e => {
+        if (!state.s3.lightOn || !state.s3.mag) return;
+        const rect = scopeCanvas.getBoundingClientRect();
+        const sx = (e.clientX - rect.left) * (420 / rect.width);
+        const sy = (e.clientY - rect.top) * (420 / rect.height);
+        const scale = state.s3.mag === 4 ? 0.95 : state.s3.mag === 10 ? 1.45 : 2.1;
+        const wx = (sx - 210 - state.s3.panX) / scale + 210;
+        const wy = (sy - 210 - state.s3.panY) / scale + 210;
+        const hit = scopeCells.find(c => wx >= c.x && wx <= c.x + c.w && wy >= c.y && wy <= c.y + c.h);
+        if (!hit) return;
+        const info = stageData.find(s => s.key === hit.phase) || stageData[0];
+        document.getElementById('cell-inspector').innerHTML =
+          `<strong>${hit.id} — مرحله: ${info.key}</strong><br/>شکل سلول: مستطیلی و دارای دیواره سلولی گیاهی<br/>ویژگی: ${info.desc}`;
+        if (!state.s3.loggedCells.some(c => c.id === hit.id)) {
+          state.s3.loggedCells.push({ id: hit.id, phase: hit.phase });
+          saveState();
+          renderNotebookCells();
+        }
+      });
+
+      // ==================== شبیه‌سازی علمی و کشف ====================
+      function initSimLab() {
+        document.querySelectorAll('[data-subtab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-subtab]').forEach(b => {
+              b.classList.toggle('btn-outline', b !== btn);
+              b.classList.toggle('btn', b === btn);
+            });
+            document.querySelectorAll('.subtab-panel').forEach(p => p.classList.toggle('hidden', p.id !== btn.dataset.subtab));
+          });
+        });
+
+        const simCanvas = document.getElementById('mitosis-sim-canvas');
+        const simCtx = simCanvas.getContext('2d');
+        const prog = document.getElementById('sim-progress');
+
+        function drawSim() {
+          const val = Number(prog.value);
+          const idx = Math.floor(val / 100);
+          const info = stageData[idx];
+          document.getElementById('sim-stage-info').innerHTML = `<strong>${info.title}</strong><br/>${info.desc}`;
+          simCtx.clearRect(0, 0, 460, 290);
+          drawCellShape(simCtx, 70, 35, 320, 220, info.key, true);
+          simCtx.fillStyle = '#5e1a48';
+          simCtx.font = 'bold 14px Tahoma';
+          simCtx.fillText(`مرحله: ${info.key} (نمایش ساده‌شده)`, 20, 24);
+        }
+
+        prog.addEventListener('input', drawSim);
+        document.querySelectorAll('.sim-stage-btn').forEach(b => {
+          b.addEventListener('click', () => { prog.value = Number(b.dataset.stage) * 100; drawSim(); });
+        });
+        document.getElementById('sim-play-btn').addEventListener('click', () => { simPlaying = !simPlaying; });
+        clearInterval(simTimer);
+        simTimer = setInterval(() => {
+          if (simPlaying && !document.getElementById('simlab').classList.contains('hidden')) {
+            prog.value = (Number(prog.value) + 2) % 600;
+            drawSim();
+          }
+        }, 120);
+        drawSim();
+
+        // کشف مراحل
+        const dCanvas = document.getElementById('discover-canvas');
+        const dCtx = dCanvas.getContext('2d');
+        const mysteryList = ['متافاز', 'آنافاز', 'اینترفاز', 'پروفاز', 'تلوفاز'];
+        function renderMystery() {
+          const ph = mysteryList[currentMysteryIdx % mysteryList.length];
+          dCtx.clearRect(0, 0, 320, 240);
+          drawCellShape(dCtx, 40, 28, 240, 184, ph, true);
+        }
+        renderMystery();
+
+        document.querySelectorAll('.discover-opt').forEach(opt => {
+          opt.addEventListener('click', () => {
+            const target = mysteryList[currentMysteryIdx % mysteryList.length];
+            const fb = document.getElementById('discover-feedback');
+            if (opt.dataset.guess === target) {
+              fb.className = 'info-box green';
+              const info = stageData.find(s => s.key === target);
+              fb.textContent = `صحیح است! ${info.desc}`;
+              if (!state.sim.discovered.includes(target)) {
+                state.sim.discovered.push(target);
+                state.scores.sim = Math.min(20, state.sim.discovered.length * 4);
+                saveState();
+              }
+            } else {
+              fb.className = 'info-box warn';
+              fb.textContent = `دقیق‌تر نگاه کن؛ پاسخ «${opt.dataset.guess}» نیست. به آرایش کروموزوم‌ها و وضعیت هسته توجه کن.`;
+            }
+          });
+        });
+        document.getElementById('btn-next-mystery').addEventListener('click', () => {
+          currentMysteryIdx++; renderMystery();
+          document.getElementById('discover-feedback').className = 'info-box blue';
+          document.getElementById('discover-feedback').textContent = 'یک گزینه را انتخاب کنید.';
+        });
+
+        // مقایسه دو سلول
+        const cmpBox = document.getElementById('compare-cards');
+        cmpBox.innerHTML = ['متافاز','آنافاز'].map((ph, i) => `
+          <div class="cell-card" style="text-align:center;">
+            <strong>${i === 0 ? 'سلول الف' : 'سلول ب'}</strong>
+            <canvas width="200" height="140" data-cmp="${ph}" style="width:100%; max-width:220px; display:block; margin:8px auto;"></canvas>
+          </div>
+        `).join('');
+        cmpBox.querySelectorAll('canvas').forEach(cv => {
+          drawCellShape(cv.getContext('2d'), 25, 16, 150, 108, cv.dataset.cmp, true);
+        });
+        document.getElementById('cmp-q-box').textContent = 'پرسش مقایسه‌ای: کدام سلول در حال جداسازی کروماتیدهای خواهری به سمت قطب‌های مخالف است؟';
+        document.getElementById('cmp-choose-a').onclick = () => showCmpFb('نادرست! در سلول الف کروموزوم‌ها هنوز در صفحه استوایی ردیف هستند.', false);
+        document.getElementById('cmp-choose-b').onclick = () => showCmpFb('آفرین! در سلول ب (آنافاز) کروماتیدهای خواهری از هم جدا شده و به سوی قطب‌ها حرکت می‌کنند.', true);
+        document.getElementById('cmp-choose-c').onclick = () => showCmpFb('اینترفاز مرحله آماده شدن سلول است و جداسازی کروماتید ندارد.', false);
+        document.getElementById('cmp-choose-d').onclick = () => showCmpFb('در تلوفاز پوشش هسته‌های جدید دوباره تشکیل می‌شود.', false);
+
+        function showCmpFb(txt, ok) {
+          const el = document.getElementById('cmp-feedback');
+          el.classList.remove('hidden');
+          el.className = 'info-box ' + (ok ? 'green' : 'warn');
+          el.textContent = txt;
+        }
+
+        // ترتیب مراحل
+        let orderArr = ['آنافاز', 'پروفاز', 'سیتوکینز', 'اینترفاز', 'تلوفاز', 'متافاز'];
+        const correctOrder = ['اینترفاز', 'پروفاز', 'متافاز', 'آنافاز', 'تلوفاز', 'سیتوکینز'];
+        function renderSort() {
+          const sc = document.getElementById('sort-container');
+          sc.innerHTML = '';
+          orderArr.forEach((ph, idx) => {
+            const card = document.createElement('div');
+            card.className = 'sort-card';
+            card.innerHTML = `<canvas width="140" height="100"></canvas><div style="margin:6px 0; font-weight:bold;">${faDigits(idx+1)}. ${ph}</div>
+              <div class="controls-row" style="justify-content:center; margin-top:4px;">
+                <button class="btn btn-outline btn-sm" data-move="${idx}:-1">→</button>
+                <button class="btn btn-outline btn-sm" data-move="${idx}:1">←</button>
+              </div>`;
+            drawCellShape(card.querySelector('canvas').getContext('2d'), 15, 12, 110, 76, ph, true);
+            card.querySelectorAll('button').forEach(b => {
+              b.onclick = () => {
+                const [i, d] = b.dataset.move.split(':').map(Number);
+                const ni = i + d;
+                if (ni >= 0 && ni < orderArr.length) {
+                  [orderArr[i], orderArr[ni]] = [orderArr[ni], orderArr[i]];
+                  renderSort();
+                }
+              };
+            });
+            sc.appendChild(card);
+          });
+        }
+        renderSort();
+        document.getElementById('btn-shuffle-order').onclick = () => {
+          orderArr.sort(() => Math.random() - 0.5); renderSort();
+        };
+        document.getElementById('btn-check-order').onclick = () => {
+          const ok = orderArr.every((v, i) => v === correctOrder[i]);
+          const fb = document.getElementById('order-feedback');
+          fb.classList.remove('hidden');
+          fb.className = 'info-box ' + (ok ? 'green' : 'warn');
+          fb.textContent = ok
+            ? 'عالی! ترتیب علمی مراحل کاملاً صحیح است: اینترفاز → پروفاز → متافاز → آنافاز → تلوفاز → سیتوکینز.'
+            : 'هنوز نیاز به اصلاح دارد. دقت کن که اینترفاز اول است، متافاز پیش از آنافاز قرار دارد و سیتوکینز پایان تقسیم سیتوپلاسم است.';
+        };
+      }
+
+      // ==================== دفترچه پژوهشگر ====================
+      const nbQuestions = [
+        '۱. چرا نوک ریشه پیاز انتخاب مناسبی برای مشاهده میتوز است؟',
+        '۲. چرا نمونه را رنگ‌آمیزی می‌کنیم؟',
+        '۳. چه ویژگی‌هایی باعث تشخیص پروفاز می‌شوند؟',
+        '۴. در متافاز چه آرایشی در کروموزوم‌ها مشاهده می‌شود؟',
+        '۵. در آنافاز چه اتفاقی برای کروماتیدهای خواهری رخ می‌دهد؟',
+        '۶. تفاوت تلوفاز و سیتوکینز چیست؟',
+        '۷. چرا دو سلول دختر اطلاعات ژنتیکی یکسانی دارند؟',
+        '۸. چرا همه سلول‌های مشاهده‌شده در یک مرحله نیستند؟',
+        '۹. چرا برای مشاهده تقسیم سلولی باید تعداد زیادی سلول را بررسی کنیم؟',
+        '۱۰. چه شواهدی نشان می‌دهد که یک سلول در حال تقسیم است؟'
+      ];
+
+      function initNotebook() {
+        document.getElementById('nb-hypothesis').value = state.nb.hypothesis || '';
+        document.getElementById('nb-hypothesis').addEventListener('input', e => {
+          state.nb.hypothesis = e.target.value; saveState();
+        });
+        document.querySelectorAll('.nb-growth').forEach(inp => {
+          inp.value = state.nb.growthNotes[inp.dataset.day] || '';
+          inp.addEventListener('input', e => {
+            state.nb.growthNotes[inp.dataset.day] = e.target.value; saveState();
+          });
+        });
+        const qc = document.getElementById('nb-questions-container');
+        qc.innerHTML = nbQuestions.map((q, i) => `
+          <div class="field-group" style="margin:0;">
+            <label>${q}</label>
+            <textarea rows="2" class="nb-q-input" data-idx="${i}" placeholder="پاسخ شما...">${state.nb.q[i] || ''}</textarea>
+          </div>
+        `).join('');
+        qc.querySelectorAll('.nb-q-input').forEach(t => {
+          t.addEventListener('input', e => {
+            state.nb.q[Number(e.target.dataset.idx)] = e.target.value; saveState();
+          });
+        });
+        renderNotebookCells();
+      }
+
+      function renderNotebookCells() {
+        const box = document.getElementById('nb-cells-list');
+        if (!state.s3.loggedCells.length) return;
+        box.innerHTML = '<strong>سلول‌های ثبت‌شده:</strong> ' + state.s3.loggedCells.map(c => `${c.id} (${c.phase})`).join(' | ');
+      }
+
+      // ==================== آزمون ۱۰ سؤالی و گواهی ====================
+      const quizItems = [
+        { q: '۱. کدام بخش ریشه پیاز بیشترین فعالیت تقسیم سلولی را دارد؟', opts: ['ناحیه تمایزیافته', 'ناحیه مریستمی (نوک ریشه)', 'پوسته قهوه‌ای پیاز', 'کلاهک خشک'], a: 1, exp: 'در ناحیه مریستمی نوک ریشه، سلول‌ها به‌طور مداوم در حال تقسیم میتوز هستند.' },
+        { q: '۲. کدام مرحله جزو مراحل اصلی میتوز محسوب نمی‌شود؟', opts: ['پروفاز', 'متافاز', 'اینترفاز', 'آنافاز'], a: 2, exp: 'اینترفاز مرحله رشد و همانندسازی DNA پیش از آغاز میتوز است.' },
+        { q: '۳. تعداد کروموزوم‌های سلول‌های پیکری پیاز چند است؟', opts: ['۲n=۱۶', '۲n=۴', '۲n=۴۶', '۲n=۸'], a: 0, exp: 'سلول‌های پیاز دارای ۱۶ کروموزوم (۲n=۱۶) هستند.' },
+        { q: '۴. هدف از افزودن رنگ استواورسئین در آماده‌سازی لام چیست؟', opts: ['کشتن باکتری‌ها', 'نرم کردن تیغه', 'قابل مشاهده کردن کروموزوم‌ها', 'رشد سریع‌تر ریشه'], a: 2, exp: 'استواورسئین کروموزوم‌ها را رنگ‌آمیزی می‌کند تا زیر میکروسکوپ دیده شوند.' },
+        { q: '۵. در کدام مرحله کروموزوم‌ها در صفحه استوایی ردیف می‌شوند؟', opts: ['پروفاز', 'متافاز', 'تلوفاز', 'سیتوکینز'], a: 1, exp: 'متافاز با آرایش کروموزوم‌ها در استوای سلول شناخته می‌شود.' },
+        { q: '۶. جدایی کروماتیدهای خواهری و حرکت آن‌ها به سمت قطب‌ها در کدام مرحله رخ می‌دهد؟', opts: ['اینترفاز', 'پروفاز', 'آنافاز', 'سیتوکینز'], a: 2, exp: 'در آنافاز، کروماتیدهای خواهری جدا و به دو قطب مخالف کشیده می‌شوند.' },
+        { q: '۷. تقسیم سیتوپلاسم در سلول‌های گیاهی چگونه انجام می‌شود؟', opts: ['تشکیل صفحه سلولی از مرکز به دیواره', 'فرو رفتگی غشا از اطراف', 'پاره شدن دیواره', 'توقف دوک تقسیم'], a: 0, exp: 'در گیاهان به دلیل وجود دیواره سلولی، صفحه سلولی از مرکز شکل می‌گیرد.' },
+        { q: '۸. کاربرد پیچ تنظیم درشت و ظریف میکروسکوپ چیست؟', opts: ['افزایش رنگ نمونه', 'تنظیم شدت نور', 'واضح کردن تصویر (فوکوس)', 'برش زدن ریشه'], a: 2, exp: 'با تغییر فاصله عدسی و لام، تصویر شفاف می‌شود.' },
+        { q: '۹. چرا برای مشاهده میتوز نباید فقط یک سلول را بررسی کرد؟', opts: ['چون سلول‌ها در مراحل مختلف چرخه سلولی قرار دارند', 'چون همه سلول‌ها مرده‌اند', 'چون نور کافی نیست', 'چون دیواره مانع است'], a: 0, exp: 'تقسیم سلولی هم‌زمان نیست؛ بنابراین در یک میدان دید، مراحل متنوع دیده می‌شوند.' },
+        { q: '۱۰. کدام ویژگی سلول گیاهی نوک ریشه پیاز زیر میکروسکوپ نوری درست است؟', opts: ['سلول‌های گرد بدون دیواره', 'سلول‌های مستطیلی و دیواره‌دار', 'سلول‌های ستاره‌ای‌شکل', 'نبود هسته در اینترفاز'], a: 1, exp: 'سلول‌های نوک ریشه پیاز، گیاهی، مستطیلی و دارای دیواره سلولی مشخص هستند.' }
+      ];
+
+      function initQuiz() {
+        const qc = document.getElementById('quiz-container');
+        qc.innerHTML = quizItems.map((it, qi) => `
+          <div class="panel" style="padding:14px; margin-bottom:10px; box-shadow:none; background:#fafcfd;">
+            <div style="font-weight:bold; margin-bottom:8px;">${it.q}</div>
+            <div class="grid-equal" style="gap:8px;">
+              ${it.opts.map((op, oi) => `
+                <label style="display:flex; gap:6px; align-items:center; cursor:pointer; font-size:0.9rem;">
+                  <input type="radio" name="q_${qi}" value="${oi}" ${state.quiz.answers[qi] === oi ? 'checked' : ''} /> ${op}
+                </label>
+              `).join('')}
+            </div>
+            <div id="qfb_${qi}" class="info-box hidden" style="margin-bottom:0;"></div>
+          </div>
+        `).join('');
+
+        qc.querySelectorAll('input[type="radio"]').forEach(r => {
+          r.addEventListener('change', e => {
+            const qi = Number(e.target.name.split('_')[1]);
+            state.quiz.answers[qi] = Number(e.target.value);
+            saveState();
+          });
+        });
+        if (state.quiz.submitted) showQuizResults();
+      }
+
+      document.getElementById('btn-submit-quiz').addEventListener('click', () => {
+        state.quiz.submitted = true;
+        let correct = 0;
+        quizItems.forEach((it, qi) => { if (state.quiz.answers[qi] === it.a) correct++; });
+        state.scores.quiz = correct * 2;
+        saveState();
+        showQuizResults();
+        toast(`آزمون ثبت شد! ${faDigits(correct)} پاسخ صحیح از ۱۰.`);
+      });
+
+      function showQuizResults() {
+        let correct = 0;
+        quizItems.forEach((it, qi) => {
+          const fb = document.getElementById(`qfb_${qi}`);
+          fb.classList.remove('hidden');
+          const ok = state.quiz.answers[qi] === it.a;
+          if (ok) correct++;
+          fb.className = 'info-box ' + (ok ? 'green' : 'warn');
+          fb.textContent = (ok ? 'پاسخ صحیح! ' : 'پاسخ نادرست. ') + it.exp;
+        });
+        const sum = document.getElementById('quiz-summary');
+        sum.classList.remove('hidden');
+        sum.textContent = `شما به ${faDigits(correct)} سؤال از ۱۰ سؤال پاسخ صحیح دادید (امتیاز آزمون: ${faDigits(correct * 2)} از ۲۰).`;
+
+        document.getElementById('certificate-box').classList.remove('hidden');
+        document.getElementById('cert-student-name').textContent = state.studentName;
+        document.getElementById('cert-total-score').textContent = faDigits(totalScore());
+        const s = state.scores;
+        document.getElementById('cert-breakdown').textContent =
+          `رشد ریشه: ${faDigits(s.s1)}/۱۰ | نمونه‌برداری: ${faDigits(s.s2a)}/۱۵ | آماده‌سازی لام: ${faDigits(s.s2b)}/۲۰ | میکروسکوپ: ${faDigits(s.s3)}/۱۵ | کشف مراحل: ${faDigits(s.sim)}/۲۰ | آزمون نهایی: ${faDigits(s.quiz)}/۲۰`;
+      }
+    })();
+  </script>
+</body>
+</html>
